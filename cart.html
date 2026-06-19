@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Giỏ hàng</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        eMarket
+    </div>
+
+    <div>
+
+        <a href="index.html">
+            Trang chủ
+        </a>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <h2>Giỏ hàng của bạn</h2>
+
+    <div id="cartItems"></div>
+
+    <div class="card">
+
+        <h2>
+            Tổng tiền:
+            <span id="totalPrice">
+                0
+            </span>
+            đ
+        </h2>
+
+        <button
+            onclick="
+            location.href=
+            'checkout.html'
+            ">
+
+            Thanh toán
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+</html>

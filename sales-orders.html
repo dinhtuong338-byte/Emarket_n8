@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>
+        Quản lý đơn hàng
+    </title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        eMarket Staff
+    </div>
+
+</header>
+
+<div class="container">
+
+    <h2>
+        Danh sách đơn hàng
+    </h2>
+
+    <select
+        id="statusFilter"
+        onchange="loadOrders()">
+
+        <option value="">
+            Tất cả
+        </option>
+
+        <option value="PENDING">
+            PENDING
+        </option>
+
+        <option value="PREPARING">
+            PREPARING
+        </option>
+
+        <option value="SHIPPING">
+            SHIPPING
+        </option>
+
+        <option value="DELIVERED">
+            DELIVERED
+        </option>
+
+        <option value="CANCELLED">
+            CANCELLED
+        </option>
+
+    </select>
+
+    <div id="salesOrderList">
+
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/sales.js"></script>
+
+</body>
+</html>
