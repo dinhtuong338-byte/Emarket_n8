@@ -1,48 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
-
+    <meta charset="UTF-8">
     <title>Đơn hàng của tôi</title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <link rel="stylesheet" href="../css/style.css">
 </head>
-
 <body>
 
-<header>
+<h1 class="cart-title">
+    📦 Đơn hàng của tôi
+</h1>
 
-    <div class="logo">
-        eMarket
-    </div>
+<div id="orders"></div>
 
-    <div class="menu">
-
-        <a href="index.html">
-            Trang chủ
-        </a>
-
-        <a href="cart.html">
-            Giỏ hàng
-        </a>
-
-    </div>
-
-</header>
-
-<div class="container">
-
-    <h2>
-        Lịch sử đơn hàng
-    </h2>
-
-    <div id="orderList"></div>
-
-</div>
-
-<script src="js/api.js"></script>
-<script src="js/order.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/orders.js"></script>
 
 </body>
 </html>

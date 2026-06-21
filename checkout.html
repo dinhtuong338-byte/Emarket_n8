@@ -1,99 +1,47 @@
 <!DOCTYPE html>
-<html>
-<head>
+<html lang="vi">
 
+<head>
+    <meta charset="UTF-8">
     <title>Thanh toán</title>
 
     <link rel="stylesheet"
-          href="css/style.css">
-
+          href="../css/style.css">
 </head>
 
 <body>
 
-<header>
+<div class="container">
 
-    <div class="logo">
-        eMarket
-    </div>
+    <h2>Thanh toán</h2>
 
-    <div class="menu">
+    <select id="address"></select>
 
-        <a href="cart.html">
-            Giỏ hàng
-        </a>
+    <select id="paymentMethod">
 
-        <a href="orders.html">
-            Đơn hàng
-        </a>
+        <option value="CASH">
+            Thanh toán tiền mặt
+        </option>
 
-    </div>
+        <option value="BANKING">
+            Chuyển khoản
+        </option>
 
-</header>
+    </select>
 
-<div class="checkout-container">
+    <textarea
+        id="note"
+        placeholder="Ghi chú">
+    </textarea>
 
-    <h2>
-        Thông tin đặt hàng
-    </h2>
-
-    <div class="form-group">
-
-        <label>
-            Địa chỉ nhận hàng
-        </label>
-
-        <select id="addressSelect">
-
-        </select>
-
-    </div>
-
-    <div class="form-group">
-
-        <label>
-            Phương thức thanh toán
-        </label>
-
-        <select id="paymentMethod">
-
-            <option value="COD">
-                Thanh toán khi nhận hàng
-            </option>
-
-            <option value="BANKING">
-                Chuyển khoản
-            </option>
-
-        </select>
-
-    </div>
-
-    <div class="form-group">
-
-        <label>
-            Ghi chú
-        </label>
-
-        <textarea
-            id="note"
-            rows="4">
-        </textarea>
-
-    </div>
-
-    <button
-        class="confirm-btn"
-        onclick="checkout()">
-
-        XÁC NHẬN ĐẶT HÀNG
-
+    <button onclick="checkout()">
+        Đặt hàng
     </button>
 
 </div>
 
-<script src="js/api.js"></script>
-<script src="js/checkout.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/checkout.js"></script>
 
 </body>
 </html>

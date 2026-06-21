@@ -3,25 +3,22 @@ window.onload = loadAddresses;
 async function loadAddresses(){
 
     const token =
-    localStorage.getItem(
-        "token"
-    );
+        localStorage.getItem("token");
 
     const response =
-    await fetch(
-        API_URL +
-        "/addresses/my-addresses",
-        {
-            headers:{
-                Authorization:
-                "Bearer "
-                + token
+        await fetch(
+            API_URL +
+            "/addresses/my-addresses",
+            {
+                headers:{
+                    Authorization:
+                        "Bearer " + token
+                }
             }
-        }
-    );
+        );
 
     const addresses =
-    await response.json();
+        await response.json();
 
     let html = "";
 
@@ -40,72 +37,59 @@ async function loadAddresses(){
         `;
     });
 
-    document
-    .getElementById(
-        "addressSelect"
-    )
-    .innerHTML = html;
+    document.getElementById(
+        "address"
+    ).innerHTML = html;
 }
 
 async function checkout(){
 
     const token =
-    localStorage.getItem(
-        "token"
-    );
+        localStorage.getItem("token");
+
+    const idBranch =
+        localStorage.getItem("idBranch");
 
     const response =
-    await fetch(
-        API_URL +
-        "/orders/checkout",
-        {
-            method:"POST",
+        await fetch(
+            API_URL +
+            "/orders/checkout",
+            {
+                method:"POST",
 
-            headers:{
-                "Content-Type":
-                "application/json",
+                headers:{
+                    "Content-Type":
+                        "application/json",
 
-                Authorization:
-                "Bearer "
-                + token
-            },
+                    Authorization:
+                        "Bearer " + token
+                },
 
-            body:JSON.stringify({
+                body:JSON.stringify({
 
-                idAddress:
-                Number(
-                    document.getElementById(
-                        "addressSelect"
-                    ).value
-                ),
+                    idAddress:
+                        address.value,
 
-                idVoucher:null,
+                    idBranch:
+                        idBranch,
 
-                idBranch:
-                Number(
-                    localStorage.getItem(
-                        "idBranch"
-                    )
-                ),
+                    paymentMethod:
+                        paymentMethod.value,
 
-                paymentMethod:
-                document.getElementById(
-                    "paymentMethod"
-                ).value,
+                    note:
+                        note.value
+                })
+            }
+        );
 
-                note:
-                document.getElementById(
-                    "note"
-                ).value
-            })
-        }
-    );
+    const result =
+        await response.text();
 
-    const message =
-    await response.text();
+    alert(result);
 
-    alert(message);
+    if(response.ok){
 
-    location.href =
-    "orders.html";
+        window.location.href =
+            "orders.html";
+    }
 }

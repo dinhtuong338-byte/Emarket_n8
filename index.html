@@ -1,70 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
-
+    <meta charset="UTF-8">
     <title>eMarket</title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <link rel="stylesheet" href="../css/style.css">
 </head>
-
 <body>
 
-<header>
+<header class="header">
+    <h1>eMarket</h1>
+   <a href="cart.html">🛒 Giỏ hàng</a>
 
-    <header>
+<a href="addresses.html">
+📍 Địa chỉ
+</a>
 
-    <div class="logo">
-        eMarket
-    </div>
+<a href="orders.html">
+📦 Đơn hàng
+</a>
 
     <input
-        class="search-box"
         id="keyword"
-        placeholder="🔍 Tìm kiếm sản phẩm...">
+        placeholder="Tìm sản phẩm">
 
-    <div class="menu">
+    <button onclick="searchProducts()">
+        Tìm
+    </button>
 
-        <a href="cart.html">
-            🛒 Giỏ hàng
-        </a>
-
-        <a href="addresses.html">
-            📍 Địa chỉ
-        </a>
-
-        <a href="orders.html">
-            📦 Đơn hàng
-        </a>
-
-    </div>
-
+    <button onclick="logout()">
+        Đăng xuất
+    </button>
+    
 </header>
-</header>
-<div id="branchModal"
-     class="modal">
-
-    <div class="modal-content">
-
-        <h2>
-            Chọn chi nhánh
-        </h2>
-
-        <div id="branchList"></div>
-
-    </div>
-
+<div class="banner">
+    <h1>Chào mừng đến với eMarket</h1>
+    <p>Mua sắm nhanh chóng - Giá tốt mỗi ngày</p>
 </div>
 
-<div
-    id="productList"
-    class="product-grid">
+<div id="products"></div>
 
-</div>
-
-<script src="js/api.js"></script>
-<script src="js/product.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/index.js"></script>
 
 </body>
 </html>
